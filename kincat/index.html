@@ -856,6 +856,19 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
 
 /* ---- v43: route like Figma 333:2583 – solid orange line along the streets ---- */
 .yarn .yt{stroke:#EB8A03!important;stroke-width:3.2!important;stroke-dasharray:none!important;stroke-linecap:round;stroke-linejoin:round;filter:none!important}
+
+/* ---- v44: map page top menu identical to the cat/chat/add pages (ps-tools) ---- */
+@media (min-width:901px){
+.nav{scale:var(--ls,1)!important;transform-origin:0 0!important;right:auto!important;left:calc(var(--lox,0px) + 1021px*var(--ls,1))!important;top:calc(var(--loy,0px) + 39px*var(--ls,1))!important;gap:8px!important;align-items:center}
+.nav .bell{margin:0!important;width:48px;height:48px}
+.nav .sbox{height:48px;border-radius:24px!important}
+.nav .sbox:not(.open){width:48px;border-radius:50%!important}
+.nav .sbox .s{width:48px;font:700 22px Helvetica,Arial,sans-serif!important;color:#122128}
+.nav .tabs{height:44px!important;padding:5px!important;gap:4px!important;border-radius:100px!important;background:var(--lime)!important;border:.5px solid #000!important;box-sizing:border-box}
+.nav .tabs a{display:grid;place-items:center;height:33px;padding:0 14px!important;border-radius:10px;font:700 13px Helvetica,Arial,sans-serif!important;color:#122128}
+.nav .tabs a.on{background:transparent!important}.nav .tabs a:hover{background:rgba(0,0,0,.06)!important}
+.me{scale:var(--ls,1)!important;transform-origin:0 0!important;right:auto!important;left:calc(var(--lox,0px) + 1409px*var(--ls,1))!important;top:calc(var(--loy,0px) + 38px*var(--ls,1))!important;width:51px!important;height:51px!important}
+}
 </style>
 </head>
 <body>
