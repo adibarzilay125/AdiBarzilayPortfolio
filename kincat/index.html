@@ -719,7 +719,7 @@ body.on-prof .prof,body.on-chat .chat{transform:none!important}
 #pStage .ps-notes h3{font-size:30px}
 #pStage .ps-notes .nd{font-size:12.5px}
 #pStage .nrow .ni b{font-size:19px}#pStage .nrow .ni span{font-size:13px}#pStage .nrow .nt{font-size:11.5px;height:24px}
-#pStage .nb{font-size:22px!important}
+#pStage .nb{font-size:21px!important}
 #pStage .ps-about .tx{-webkit-line-clamp:3}#pStage .ps-join{top:410px}#pStage .ps-loc{top:468px}
 
 /* ---- v38: joined popup per Figma 896:5634 (smaller, no eyebrow / back link) ---- */
@@ -877,16 +877,28 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
 
 /* ---- v46: no zoom buttons ---- */
 .zoom{display:none!important}
+
+/* ---- v47: centred svg icons in round buttons; empty notifications ---- */
+.k{display:grid!important;place-items:center!important;line-height:0!important;padding:0!important}
+.k .ic{width:55%;height:55%;display:block}
+.ad-drop>.k .ic{width:42%;height:42%}
+.pback .ic{width:58%;height:58%;display:block}.pback{line-height:0!important;padding:0!important;display:grid!important;place-items:center!important}
+.s .ic,.ps-circ .ic{width:22px;height:22px;display:block}
+.nempty{font-size:12.5px;color:#808080;line-height:1.45;padding:6px 2px}
+
+/* ---- v48: quick-note / chat buttons – even spacing, nothing cut ---- */
+.nb{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;width:auto!important;flex:none;height:44px!important;padding:0 22px!important;letter-spacing:.02em!important;word-spacing:.04em;line-height:1;overflow:visible}
+.nbtns{gap:10px!important}
 </style>
 </head>
 <body>
-<div class="mmenu" id="msgMenu" hidden><button data-a="reply"><i>↩</i>Reply</button><button data-a="react"><i>♥</i>React</button><button data-a="copy"><i>⧉</i>Copy</button><hr><button data-a="notify" class="mm-note"><span class="k">+</span><em>Add notification</em></button><hr><button data-a="delete" class="mm-del"><i>✕</i>Delete</button></div>
+<div class="mmenu" id="msgMenu" hidden><button data-a="reply"><i>↩</i>Reply</button><button data-a="react"><i>♥</i>React</button><button data-a="copy"><i>⧉</i>Copy</button><hr><button data-a="notify" class="mm-note"><span class="k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><em>Add notification</em></button><hr><button data-a="delete" class="mm-del"><i>✕</i>Delete</button></div>
 <div class="npop" id="notifPop" hidden><h4>Notifications</h4><div class="nplist" id="notifList"></div></div>
 
 <div id="map" aria-label="Map of Neve Tzedek"></div>
 
 <a class="ui logo" href="#">KIN<i>CAT</i></a>
-<nav class="ui nav"><div class="sbox" id="sbox"><button class="s" id="sbtn" aria-label="Search" aria-expanded="false">⌕</button><input id="sq" type="search" placeholder="Search a cat or a city…" autocomplete="off"><div class="sres" id="sres" hidden></div></div><button class="bell" aria-label="Notifications"><svg viewBox="0 0 22 22"><path d="M5.5 15.5h11l-1.4-1.9V9.5a4.1 4.1 0 0 0-8.2 0v4.1z" fill="none" stroke="#122128" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 18h3" stroke="#122128" stroke-width="1.6" stroke-linecap="round"/></svg><i></i></button><div class="tabs"><a href="#" class="on">Map</a><a href="#">Forum</a><a href="#">Vets</a><a href="#">Cats</a></div></nav>
+<nav class="ui nav"><div class="sbox" id="sbox"><button class="s" id="sbtn" aria-label="Search" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="10.5" r="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M10 14l-4.5 4.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><input id="sq" type="search" placeholder="Search a cat or a city…" autocomplete="off"><div class="sres" id="sres" hidden></div></div><button class="bell" aria-label="Notifications"><svg viewBox="0 0 22 22"><path d="M5.5 15.5h11l-1.4-1.9V9.5a4.1 4.1 0 0 0-8.2 0v4.1z" fill="none" stroke="#122128" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 18h3" stroke="#122128" stroke-width="1.6" stroke-linecap="round"/></svg><i></i></button><div class="tabs"><a href="#" class="on">Map</a><a href="#">Forum</a><a href="#">Vets</a><a href="#">Cats</a></div></nav>
 <a class="ui me" href="#" aria-label="My profile"><svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="25.5" cy="25.5" r="25" fill="#FCF8EE" stroke="black"/>
 <path d="M17.6848 12.5146C17.7381 12.5146 17.7925 12.5157 17.8469 12.519C19.6847 12.6267 22.1794 16.2837 23.4017 17.6706C26.3793 17.1006 27.9452 17.4356 30.8129 18.1231C30.9532 17.9577 31.0957 17.7924 31.2392 17.6292C32.3256 16.3859 34.7355 13.9951 36.4776 13.9516C36.8006 13.9439 37.0105 14.0255 37.2291 14.2561C38.5025 15.5941 38.8135 20.1887 39.1528 22.0727C39.4486 23.7206 39.8988 25.1967 39.9075 26.8979C40.3773 27.0459 41.094 27.1546 41.3517 27.6126C41.4681 27.8182 41.4496 27.8541 41.393 28.0836C41.3104 28.1445 41.2876 28.1663 41.2049 28.2109C40.8004 28.4273 40.1653 28.1673 39.7499 28.0564C39.5987 28.87 39.3507 29.6151 39.0745 30.3918C39.6455 30.8029 40.3295 31.1434 40.5611 31.8526C40.6209 32.0343 40.6068 32.0332 40.5198 32.1996C40.498 32.2051 40.4774 32.2105 40.4556 32.2148C39.7281 32.3562 39.1322 31.7819 38.5678 31.4012C37.3987 33.3831 36.2166 35.1333 34.1961 36.3515C30.5976 38.5227 26.6751 38.464 22.7177 37.4763L21.503 37.1793C21.5095 37.8994 21.7292 39.1568 21.2311 39.7225C20.9658 39.7954 20.9201 39.7551 20.6689 39.6648C20.4753 39.4712 20.4362 39.3157 20.4035 39.0459C20.322 38.3519 20.4655 37.634 20.3862 36.9335C20.3274 36.4266 19.005 29.8044 18.9757 29.75C18.6614 29.1659 17.9143 29.0408 17.3325 28.8907C17.2161 28.3588 17.128 27.791 16.6648 27.4396C16.4375 27.2656 16.1482 27.1829 15.8633 27.2319C15.0934 27.3668 14.6997 27.9846 14.2984 28.5807C13.9939 28.5426 13.6818 28.4991 13.3741 28.5024C12.951 28.5067 12.5204 28.647 12.2387 28.9755C11.7809 29.5107 11.8668 30.3428 11.894 30.9933C11.446 31.3109 11.0305 31.6177 10.775 32.1224C10.0583 33.5441 12.0169 34.1684 12.7346 34.9842C13.3208 35.6532 13.8221 37.0118 14.0646 37.869C14.1788 38.2692 14.2506 38.6434 14.0374 39.0241C13.7873 39.1405 13.7949 39.1384 13.5307 39.0579C12.7238 38.3149 12.3681 36.5985 11.931 35.576C11.4025 35.2877 10.8348 35.0114 10.4128 34.5753C9.89956 34.0434 9.54069 33.4027 9.56353 32.6456C9.58963 31.733 10.0453 31.1434 10.6836 30.5441C10.7271 30.134 10.7554 29.6826 10.8642 29.2855C11.3905 27.3559 12.7868 27.8454 13.7503 27.1992C14.1581 26.9251 14.1223 25.3707 14.1679 24.8856C14.2919 23.5596 14.9585 22.4382 15.1184 21.1764C15.3424 19.4175 15.1858 17.7424 15.6338 15.9813C15.9764 14.6314 16.431 13.2598 17.6848 12.5146ZM15.1293 26.2203C15.8938 26.1006 16.643 26.0071 17.3075 26.514C17.8056 26.8936 18.0622 27.4581 18.3308 28.0064C18.9463 28.2772 19.5923 28.4697 19.8598 29.1452C20.2469 30.1231 20.2741 31.1673 20.5025 32.1833C20.782 33.4288 21.167 34.6449 21.428 35.898C25.1841 37.2653 29.0632 37.5981 32.7693 35.8632C34.9845 34.8265 36.5353 32.9164 37.5999 30.7583C36.9409 30.3091 34.9595 29.3867 34.7518 28.7264C34.9475 28.5187 35.0519 28.3653 35.3662 28.361C36.1981 28.3512 37.3944 29.2888 38.0773 29.7152C38.372 29.0375 38.5732 28.4164 38.645 27.6779C37.638 27.4135 36.5092 27.2351 35.5707 26.7913C35.4815 26.5368 35.4543 26.4944 35.5185 26.2214C35.7523 26.0114 35.9872 25.9995 36.2949 26.0169C37.1007 26.0625 37.9599 26.3693 38.7374 26.5792C38.6896 25.0771 38.2698 23.7663 38.0023 22.3044C37.5575 19.8646 37.5542 17.3062 36.4037 15.0361C35.0117 15.6452 33.8176 16.5622 32.7726 17.6564C32.3724 18.0752 31.9885 18.5723 31.5459 18.9411C31.3708 19.0879 31.1859 19.2173 30.951 19.225C29.5569 19.2685 28.2302 18.4179 26.7925 18.4287C25.7148 18.4374 23.9052 19.0531 22.9406 18.6898C21.5748 18.1764 19.6293 14.0571 17.8665 13.6372C16.8159 15.1938 16.3984 17.2485 16.3298 19.1108C16.3027 19.8743 16.3483 20.6923 16.2091 21.4451C15.8959 23.1332 15.2848 24.4092 15.1293 26.2203Z" fill="black"/>
@@ -900,7 +912,7 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
 <section class="addc" id="addc" aria-hidden="true">
  <div class="pstage" id="aStage">
   <div class="ps-logo">KIN<i>CAT</i></div>
-  <div class="ps-tools"><button class="ps-circ ps-bell" aria-label="Notifications"><svg viewBox="0 0 22 22"><path d="M5.5 15.5h11l-1.4-1.9V9.5a4.1 4.1 0 0 0-8.2 0v4.1z" fill="none" stroke="#122128" stroke-width="1.65" stroke-linejoin="round"/><path d="M9.5 18h3" stroke="#122128" stroke-width="1.65" stroke-linecap="round"/></svg><i></i></button><button class="ps-circ" aria-label="Search">⌕</button>
+  <div class="ps-tools"><button class="ps-circ ps-bell" aria-label="Notifications"><svg viewBox="0 0 22 22"><path d="M5.5 15.5h11l-1.4-1.9V9.5a4.1 4.1 0 0 0-8.2 0v4.1z" fill="none" stroke="#122128" stroke-width="1.65" stroke-linejoin="round"/><path d="M9.5 18h3" stroke="#122128" stroke-width="1.65" stroke-linecap="round"/></svg><i></i></button><button class="ps-circ" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="10.5" r="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M10 14l-4.5 4.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
    <nav class="ps-nav"><a href="#" data-go="map-add">Map</a><a href="#">Forum</a><a href="#">Vets</a><a href="#">Cats</a></nav></div>
   <div class="ps-me"><svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="25.5" cy="25.5" r="25" fill="#FCF8EE" stroke="black"/>
@@ -911,11 +923,11 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
 <path d="M15.3839 31.675C15.6046 31.6718 15.8221 31.6718 16.0375 31.7207C16.4605 31.8164 16.8694 32.0166 17.1032 32.3984C17.2957 32.7127 17.2968 33.0728 17.1848 33.4176C16.9716 34.0768 16.3963 34.3128 15.82 34.5771C15.4992 34.6163 15.0892 34.6696 14.7771 34.5684C14.4911 34.476 14.2388 34.2747 14.1039 34.0028C13.9419 33.6743 13.9593 33.2849 14.0833 32.9466C14.316 32.3179 14.7912 31.9394 15.3839 31.675Z" fill="black"/>
 </svg>
 </div>
-  <button class="pback" id="adBack" aria-label="Back">←</button>
+  <button class="pback" id="adBack" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <h1 class="ad-title">Add a new cat</h1><p class="ad-sub" id="adSub" hidden></p>
   <div class="ad-steps" id="adSteps"></div>
   <input type="file" accept="image/*" multiple id="adFile" hidden>
-  <div class="ad-drop" id="adDrop"><span class="k">+</span><p class="d">Drop her photos here</p><p class="or">or</p><button class="jbtn ad-choose" id="adChoose"><span class="k">+</span><em>Choose photos</em></button><p class="h">JPG or HEIC · up to 5 photos · the first one is her cover</p></div>
+  <div class="ad-drop" id="adDrop"><span class="k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><p class="d">Drop her photos here</p><p class="or">or</p><button class="jbtn ad-choose" id="adChoose"><span class="k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><em>Choose photos</em></button><p class="h">JPG or HEIC · up to 5 photos · the first one is her cover</p></div>
   <div class="ps-hero ad-hero" id="adHero"><div class="seals" id="adSeals"></div><span class="ad-tip" id="adTip">Tap a sticker to switch it on</span></div>
   <div class="ps-thumbs ad-thumbs" id="adThumbs"></div>
   <!-- step 1 -->
@@ -949,14 +961,14 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
    <h2 class="jt"><em id="adPopN"></em> is on the map!</h2>
    <p class="jb" id="adPopB"></p>
    <div class="jfam"><span>1 in family</span><span class="avs"><i class="you"></i></span></div>
-   <button class="jbtn" id="adSee"><span class="k">+</span><em>See her on the map</em></button>
+   <button class="jbtn" id="adSee"><span class="k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><em>See her on the map</em></button>
   </div>
  </div>
 </section>
 <section class="prof" id="prof" aria-hidden="true">
  <div class="pstage" id="pStage">
   <div class="ps-logo">KIN<i>CAT</i></div>
-  <div class="ps-tools"><button class="ps-circ ps-bell" aria-label="Notifications"><svg viewBox="0 0 22 22"><path d="M5.5 15.5h11l-1.4-1.9V9.5a4.1 4.1 0 0 0-8.2 0v4.1z" fill="none" stroke="#122128" stroke-width="1.65" stroke-linejoin="round"/><path d="M9.5 18h3" stroke="#122128" stroke-width="1.65" stroke-linecap="round"/></svg><i></i></button><button class="ps-circ" aria-label="Search">⌕</button>
+  <div class="ps-tools"><button class="ps-circ ps-bell" aria-label="Notifications"><svg viewBox="0 0 22 22"><path d="M5.5 15.5h11l-1.4-1.9V9.5a4.1 4.1 0 0 0-8.2 0v4.1z" fill="none" stroke="#122128" stroke-width="1.65" stroke-linejoin="round"/><path d="M9.5 18h3" stroke="#122128" stroke-width="1.65" stroke-linecap="round"/></svg><i></i></button><button class="ps-circ" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="10.5" r="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M10 14l-4.5 4.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
    <nav class="ps-nav"><a href="#" data-go="map">Map</a><a href="#">Forum</a><a href="#">Vets</a><a href="#">Cats</a></nav></div>
   <div class="ps-me"><svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="25.5" cy="25.5" r="25" fill="#FCF8EE" stroke="black"/>
@@ -967,7 +979,7 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
 <path d="M15.3839 31.675C15.6046 31.6718 15.8221 31.6718 16.0375 31.7207C16.4605 31.8164 16.8694 32.0166 17.1032 32.3984C17.2957 32.7127 17.2968 33.0728 17.1848 33.4176C16.9716 34.0768 16.3963 34.3128 15.82 34.5771C15.4992 34.6163 15.0892 34.6696 14.7771 34.5684C14.4911 34.476 14.2388 34.2747 14.1039 34.0028C13.9419 33.6743 13.9593 33.2849 14.0833 32.9466C14.316 32.3179 14.7912 31.9394 15.3839 31.675Z" fill="black"/>
 </svg>
 </div>
-  <button class="pback" id="prBack" aria-label="Back to map">←</button>
+  <button class="pback" id="prBack" aria-label="Back to map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="ps-hero hero" id="prHero"><div class="seals" id="prSeals"></div></div>
   <div class="ps-thumbs" id="prThumbs"></div>
   <div class="ps-nopics" id="prNoPics"><p><em id="prNpName">Mitzi</em> has no pictures yet</p>
@@ -986,7 +998,7 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
    <h2 class="jt">You joined <em id="jName">Mitzi’s</em> family!</h2>
    <p class="jb" id="jBody"></p>
    <div class="jfam"><span id="jCount">5 in family</span><span class="avs" id="jAvs"></span></div>
-   <button class="jbtn" id="jFirst"><span class="k">+</span><em>Add a first update</em></button>
+   <button class="jbtn" id="jFirst"><span class="k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><em>Add a first update</em></button>
    <a href="#" class="jlink" id="jBack">Back to Mitzi’s profile</a>
   </div>
   <aside class="ps-notes">
@@ -1003,7 +1015,7 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
  <div class="cwrap" id="cStage">
   <div class="cs-head">
    <div class="ps-logo">KIN<i>CAT</i></div>
-   <div class="ps-tools"><button class="ps-circ ps-bell" aria-label="Notifications"><svg viewBox="0 0 22 22"><path d="M5.5 15.5h11l-1.4-1.9V9.5a4.1 4.1 0 0 0-8.2 0v4.1z" fill="none" stroke="#122128" stroke-width="1.65" stroke-linejoin="round"/><path d="M9.5 18h3" stroke="#122128" stroke-width="1.65" stroke-linecap="round"/></svg><i></i></button><button class="ps-circ" aria-label="Search">⌕</button>
+   <div class="ps-tools"><button class="ps-circ ps-bell" aria-label="Notifications"><svg viewBox="0 0 22 22"><path d="M5.5 15.5h11l-1.4-1.9V9.5a4.1 4.1 0 0 0-8.2 0v4.1z" fill="none" stroke="#122128" stroke-width="1.65" stroke-linejoin="round"/><path d="M9.5 18h3" stroke="#122128" stroke-width="1.65" stroke-linecap="round"/></svg><i></i></button><button class="ps-circ" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="10.5" r="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M10 14l-4.5 4.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
     <nav class="ps-nav"><a href="#" data-go="map">Map</a><a href="#">Forum</a><a href="#">Vets</a><a href="#">Cats</a></nav></div>
    <div class="ps-me"><svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="25.5" cy="25.5" r="25" fill="#FCF8EE" stroke="black"/>
@@ -1016,7 +1028,7 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
 </div>
   </div>
   <div class="chead">
-   <button class="cback" id="chBack" aria-label="Back to profile">←</button>
+   <button class="cback" id="chBack" aria-label="Back to profile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <h1><em id="chTitle">Mitzi’s</em> family</h1><span class="cmeta" id="chMeta">4 neighbours · 2 online</span>
    <div class="ctabs"><button class="on" data-t="chat">Chat</button><button data-t="care">Notifications</button><button data-t="photos">Photos</button></div>
   </div>
@@ -1056,9 +1068,9 @@ body.on-add .side,body.on-add .side *,body.on-add .zoom,body.on-add .add{visibil
  <div class="ph" id="pvPh"></div>
  <div class="t"><h2 id="pvName"></h2><p id="pvText"></p><div class="tags" id="pvTags"></div></div>
 </section>
-<a class="btn profile" href="#" id="toProf"><span class="k">→</span><span><em id="pvBtn">Mitzi's</em> profile</span></a>
+<a class="btn profile" href="#" id="toProf"><span class="k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><em id="pvBtn">Mitzi's</em> profile</span></a>
 </div>
-<a class="ui btn add" href="#"><span class="k">+</span><em>Add a cat!</em></a>
+<a class="ui btn add" href="#"><span class="k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><em>Add a cat!</em></a>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -1160,6 +1172,13 @@ const pickRadius=()=>{const target=Math.min(innerWidth,innerHeight)*.26*mpp();if
 // (fake clusters removed – the map now shows exactly the cats in the list)
 const _unused=[].map(([a,b,n])=>mk([a,b],`<div class="cl"><i></i>${n}</div>`,()=>map.flyTo({center:[b,a],zoom:17})));
 
+// ---- keep every cat on land: push anything west of the Mediterranean coast inland ----
+(()=>{const CO=[[31.60,34.515],[31.67,34.555],[31.80,34.635],[31.90,34.688],[31.98,34.728],[32.02,34.740],[32.040,34.746],[32.050,34.749],[32.054,34.751],[32.057,34.755],[32.060,34.7605],[32.064,34.7638],[32.070,34.7655],[32.075,34.7665],[32.085,34.7695],[32.095,34.7725],[32.105,34.779],[32.115,34.787],[32.165,34.797],[32.25,34.825],[32.33,34.849],[32.45,34.878],[32.50,34.889],[32.60,34.913],[32.69,34.938],[32.76,34.952],[32.80,34.962],[32.815,34.975]];
+ const coastLon=la=>{if(la<CO[0][0]||la>CO[CO.length-1][0])return null;for(let i=1;i<CO.length;i++)if(la<=CO[i][0]){const [a1,o1]=CO[i-1],[a2,o2]=CO[i],f=(la-a1)/(a2-a1);return o1+(o2-o1)*f;}return null;};
+ let s=5;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ cats.forEach(c=>{if(c.id==='mitzi'||c.id==='louie'||c.id==='venus'||c.id==='halva')return;let [la,lo]=c.ll;
+  if(la>32.822&&lo<35.09){la=32.805+rnd()*.012;}            // Haifa bay
+  const k=coastLon(la);if(k!=null&&lo<k+.0011)lo=k+.0011+rnd()*.0035;c.ll=[la,lo];});})();
 cats.forEach((c,i)=>{if(!c.img)c.img=PHOTOS[i%4];});
 cats.forEach(c=>{c.d=distM(ME,c.ll);c.fam=c.meta.split(' · ')[1];});
 const refreshDist=c=>{c.meta=fmtM(c.d)+' · '+(c.city?c.city.split(',')[0]+' · ':'')+c.fam;c.tags[1][0]=fmtM(c.d);};cats.forEach(refreshDist);
@@ -1364,7 +1383,7 @@ function msgHtml(m,i){if(m.day)return `<div class="day">${m.day}</div>`;if(m.ev)
  return `<div class="m"><span class="av" style="background-image:url(${IMG[m.av]});background-position:${m.pos||'center'}"></span><div><div class="who"><b>${m.who}</b>  ·  ${m.t}</div>${m.imgs?`<div class="imgs">${m.imgs.map(x=>`<i style="background-image:url(${IMG[x]})"></i>`).join('')}</div>`:''}<div class="bub" data-i="${i}">${m.txt}<button class="mopt" aria-label="Message options"></button>${m.rx?`<span class="rx${m.rxOn?' on':''}" data-i="${i}">${m.rx[0]}${m.rx[1]>1?' '+m.rx[1]:''}</span>`:''}</div></div></div>`;}
 function renderChat(){const c=chatCat,st=chatInit(c);const box=document.getElementById('chMsgs');box.innerHTML=st.msgs.map(msgHtml).join('');box.scrollTop=box.scrollHeight;
  document.getElementById('chCare').innerHTML=st.care.map((r,i)=>`<div class="row2${r.done?' done':''}" data-i="${i}"><i><svg viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1" fill="none" stroke="#323232" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>${r.n}<span>${r.by}</span></div>`).join('');
- document.getElementById('chCareLog').innerHTML=notesFor(c).map(n=>`<div class="nrow"><span class="na" style="background-image:url(${avatar('#FCF8EE')})"></span><div class="ni"><b>${n.who}</b><span>${n.txt}</span></div><span class="nt">${n.t}</span></div>`).join('');
+ document.getElementById('chCareLog').innerHTML=(notesFor(c).length?'':'<p class="nempty">No notifications yet.</p>')+notesFor(c).map(n=>`<div class="nrow"><span class="na" style="background-image:url(${avatar('#FCF8EE')})"></span><div class="ni"><b>${n.who}</b><span>${n.txt}</span></div><span class="nt">${n.t}</span></div>`).join('');
  const ph=[heroUrl(c),...(c.gallery||[]).map(g=>IMG[g]),...st.msgs.filter(m=>m.imgs).flatMap(m=>m.imgs.map(x=>IMG[x]))];
  document.getElementById('chPhotos').innerHTML=ph.map(u=>`<i style="background-image:url(${u})"></i>`).join('');}
 function openChat(id){const c=cats.find(x=>x.id===id);if(!c)return;chatCat=c;
@@ -1406,9 +1425,10 @@ addEventListener('resize',fitLogo);fitLogo();
 
 const noteState={};
 function notesFor(c){if(noteState[c.id])return noteState[c.id];const p=pron(c);
+ if(c.family&&famN(c)+(joined.has(c.id)?1:0)<2)return noteState[c.id]=[];
  const nm=c.id==='mitzi'?'mitzie':c.name;return noteState[c.id]=[0,1,2].map(()=>({who:'Noa',txt:`I fed ${nm} in 8:00`,t:'08:13'}));}
 function renderNotes(){const c=profCat;if(!c)return;const box=document.getElementById('prNotes');
- box.innerHTML=notesFor(c).map(n=>`<div class="nrow"><span class="na" style="background-image:url(${avatar('#FCF8EE')})"></span><div class="ni"><b>${n.who}</b><span>${n.txt}</span></div><span class="nt">${n.t}</span></div>`).join('');}
+ const _n=notesFor(c);box.innerHTML=_n.length?'':`<p class="nempty">No notifications yet. ${famN(c)+(joined.has(c.id)?1:0)<2?'Once a second neighbour joins, updates will show up here.':''}</p>`;if(_n.length)box.innerHTML=_n.map(n=>`<div class="nrow"><span class="na" style="background-image:url(${avatar('#FCF8EE')})"></span><div class="ni"><b>${n.who}</b><span>${n.txt}</span></div><span class="nt">${n.t}</span></div>`).join('');}
 document.getElementById('prQuick').addEventListener('click',()=>{const f=document.getElementById('prNoteForm');f.hidden=!f.hidden;if(!f.hidden)document.getElementById('prNoteIn').focus();});
 document.getElementById('prNoteForm').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('prNoteIn');if(!i.value.trim())return;
  addNotification(profCat,'You',i.value.replace(/</g,'&lt;'));i.value='';e.target.hidden=true;});
